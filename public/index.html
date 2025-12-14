@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Biblioteca - Gerenciamento de Livros</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 20px;
+        }
+
+        .form-section, .list-section {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+            margin-top: 10px;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .livros-grid {
+            display: grid;
+            gap: 15px;
+        }
+
+        .livro-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+            transition: all 0.3s;
+        }
+
+        .livro-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .livro-card h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .livro-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin: 15px 0;
+            font-size: 0.95em;
+        }
+
+        .livro-info span {
+            color: #666;
+        }
+
+        .livro-info strong {
+            color: #333;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .badge-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .livro-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn-small {
+            padding: 8px 15px;
+            font-size: 0.9em;
+            flex: 1;
+        }
+
+        .btn-edit {
+            background: #ffc107;
+            color: #333;
+        }
+
+        .btn-delete {
+            background: #dc3545;
+            color: white;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+
+        .empty-state svg {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Sistema de Biblioteca</h1>
+            <p class="subtitle">Gerenciamento de Livros - API REST com TypeScript</p>
+        </header>
+
+        <div class="main-content">
+            <div class="form-section">
+                <h2 id="formTitle">➕ Cadastrar Livro</h2>
+                <div id="alertContainer"></div>
+                
+                <form id="livroForm">
+                    <input type="hidden" id="livroId">
+                    
+                    <div class="form-group">
+                        <label for="titulo">Título *</label>
+                        <input type="text" id="titulo" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="autor">Autor *</label>
+                        <input type="text" id="autor" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="isbn">ISBN *</label>
+                        <input type="text" id="isbn" required placeholder="Ex: 978-0132350884">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="anoPublicacao">Ano de Publicação *</label>
+                        <input type="number" id="anoPublicacao" required min="1000" max="2025">
+                    </div>
+
+                    <div class="form-group">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="disponivel" checked>
+                            <label for="disponivel">Disponível</label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="submitBtn">
+                        Cadastrar Livro
+                    </button>
+                    
+                    <button type="button" class="btn btn-secondary" id="cancelBtn" style="display: none;">
+                        Cancelar Edição
+                    </button>
+                </form>
+            </div>
+
+            <div class="list-section">
+                <h2>📖 Livros Cadastrados</h2>
+                <div id="livrosContainer"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:3000/api';
+
+        // Carregar livros ao iniciar
+        document.addEventListener('DOMContentLoaded', () => {
+            carregarLivros();
+        });
+
+        // Submeter formulário
+        document.getElementById('livroForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const livroId = document.getElementById('livroId').value;
+            const livro = {
+                titulo: document.getElementById('titulo').value,
+                autor: document.getElementById('autor').value,
+                isbn: document.getElementById('isbn').value,
+                anoPublicacao: parseInt(document.getElementById('anoPublicacao').value),
+                disponivel: document.getElementById('disponivel').checked
+            };
+
+            try {
+                let response;
+                if (livroId) {
+                    // Atualizar livro existente
+                    response = await fetch(`${API_URL}/livros/${livroId}`, {
+                        method: 'PATCH',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(livro)
+                    });
+                } else {
+                    // Criar novo livro
+                    response = await fetch(`${API_URL}/livros`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(livro)
+                    });
+                }
+
+                if (response.ok) {
+                    mostrarAlerta('Livro ' + (livroId ? 'atualizado' : 'cadastrado') + ' com sucesso!', 'success');
+                    limparFormulario();
+                    carregarLivros();
+                } else {
+                    const error = await response.json();
+                    mostrarAlerta('Erro: ' + error.error, 'error');
+                }
+            } catch (error) {
+                mostrarAlerta('Erro ao conectar com o servidor: ' + error.message, 'error');
+            }
+        });
+
+        // Cancelar edição
+        document.getElementById('cancelBtn').addEventListener('click', () => {
+            limparFormulario();
+        });
+
+        // Carregar todos os livros
+        async function carregarLivros() {
+            try {
+                const response = await fetch(`${API_URL}/livros`);
+                if (response.ok) {
+                    const livros = await response.json();
+                    exibirLivros(livros);
+                } else {
+                    mostrarAlerta('Erro ao carregar livros', 'error');
+                }
+            } catch (error) {
+                document.getElementById('livrosContainer').innerHTML = `
+                    <div class="empty-state">
+                        <p>❌ Erro ao conectar com o servidor</p>
+                        <p style="font-size: 0.9em; margin-top: 10px;">Certifique-se de que a API está rodando em http://localhost:3000</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Exibir livros na tela
+        function exibirLivros(livros) {
+            const container = document.getElementById('livrosContainer');
+            
+            if (livros.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <p>📚 Nenhum livro cadastrado</p>
+                        <p style="font-size: 0.9em; margin-top: 10px;">Use o formulário ao lado para adicionar livros</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = '<div class="livros-grid">' + livros.map(livro => `
+                <div class="livro-card">
+                    <h3>${livro.titulo}</h3>
+                    <div class="livro-info">
+                        <span><strong>Autor:</strong> ${livro.autor}</span>
+                        <span><strong>ISBN:</strong> ${livro.isbn}</span>
+                        <span><strong>Ano:</strong> ${livro.anoPublicacao}</span>
+                        <span>
+                            <strong>Status:</strong> 
+                            <span class="badge ${livro.disponivel ? 'badge-success' : 'badge-danger'}">
+                                ${livro.disponivel ? 'Disponível' : 'Indisponível'}
+                            </span>
+                        </span>
+                    </div>
+                    <div class="livro-actions">
+                        <button class="btn btn-small btn-edit" onclick="editarLivro(${livro.id})">
+                            ✏️ Editar
+                        </button>
+                        <button class="btn btn-small btn-delete" onclick="deletarLivro(${livro.id})">
+                            🗑️ Deletar
+                        </button>
+                    </div>
+                </div>
+            `).join('') + '</div>';
+        }
+
+        // Editar livro
+        async function editarLivro(id) {
+            try {
+                const response = await fetch(`${API_URL}/livros/${id}`);
+                if (response.ok) {
+                    const livro = await response.json();
+                    
+                    document.getElementById('formTitle').textContent = '✏️ Editar Livro';
+                    document.getElementById('livroId').value = livro.id;
+                    document.getElementById('titulo').value = livro.titulo;
+                    document.getElementById('autor').value = livro.autor;
+                    document.getElementById('isbn').value = livro.isbn;
+                    document.getElementById('anoPublicacao').value = livro.anoPublicacao;
+                    document.getElementById('disponivel').checked = livro.disponivel;
+                    document.getElementById('submitBtn').textContent = 'Atualizar Livro';
+                    document.getElementById('cancelBtn').style.display = 'block';
+                    
+                    // Scroll para o formulário
+                    document.querySelector('.form-section').scrollIntoView({ behavior: 'smooth' });
+                }
+            } catch (error) {
+                mostrarAlerta('Erro ao carregar dados do livro', 'error');
+            }
+        }
+
+        // Deletar livro
+        async function deletarLivro(id) {
+            if (!confirm('Tem certeza que deseja deletar este livro?')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/livros/${id}`, {
+                    method: 'DELETE'
+                });
+
+                if (response.ok) {
+                    mostrarAlerta('Livro deletado com sucesso!', 'success');
+                    carregarLivros();
+                } else {
+                    mostrarAlerta('Erro ao deletar livro', 'error');
+                }
+            } catch (error) {
+                mostrarAlerta('Erro ao conectar com o servidor', 'error');
+            }
+        }
+
+        // Limpar formulário
+        function limparFormulario() {
+            document.getElementById('livroForm').reset();
+            document.getElementById('livroId').value = '';
+            document.getElementById('disponivel').checked = true;
+            document.getElementById('formTitle').textContent = '➕ Cadastrar Livro';
+            document.getElementById('submitBtn').textContent = 'Cadastrar Livro';
+            document.getElementById('cancelBtn').style.display = 'none';
+        }
+
+        // Mostrar alerta
+        function mostrarAlerta(mensagem, tipo) {
+            const alertContainer = document.getElementById('alertContainer');
+            const alertClass = tipo === 'success' ? 'alert-success' : 'alert-error';
+            
+            alertContainer.innerHTML = `
+                <div class="alert ${alertClass}">
+                    ${mensagem}
+                </div>
+            `;
+
+            setTimeout(() => {
+                alertContainer.innerHTML = '';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
